@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Music Generator</title>
+</head>
+<body>
+    <h2>🎵 Music Generator</h2>
+
+    <input type="text" id="prompt" placeholder="Enter prompt" />
+    <button onclick="generate()">Generate</button>
+
+    <p id="result"></p>
+
+    <script>
+        async function generate() {
+            const prompt = document.getElementById("prompt").value;
+
+            const response = await fetch("http://127.0.0.1:8000/generate-music", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({ prompt: prompt })
+            });
+
+            const data = await response.json();
+
+            document.getElementById("result").innerText = data.result;
+
+            // open file
+            window.open(data.result);
+        }
+    </script>
+</body>
+</html>
